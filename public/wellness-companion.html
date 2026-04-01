@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vēlos — Your Daily Wellness Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-light: #ccfbf1;
+      --accent-bg: rgba(20, 184, 166, 0.08);
+      --border: rgba(0, 0, 0, 0.06);
+      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+      --nav-h: 72px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-h) + 2rem);
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* HEADER - Minimalist, Breathing Space                         */
+    /* ════════════════════════════════════════════════════════════ */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(20, 184, 166, 0.3);
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .av-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .av-wrap:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* MAIN CONTAINER                                               */
+    /* ════════════════════════════════════════════════════════════ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* TODAY'S FOCUS - Primary Action (Guidance-First)              */
+    /* ════════════════════════════════════════════════════════════ */
+    .page-today {
+      display: block;
+    }
+
+    .daily-greeting {
+      margin-bottom: 2rem;
+    }
+
+    .greeting-text {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .greeting-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .greeting-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* PRIMARY FOCUS CARD - The Coach's Today Recommendation        */
+    /* ════════════════════════════════════════════════════════════ */
+    .focus-card {
+      background: linear-gradient(135deg, var(--accent-bg), rgba(255, 255, 255, 0.5));
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .focus-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.1), transparent);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .focus-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .focus-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .focus-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .focus-message {
+      font-size: 1rem;
+      color: #475569;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .focus-action-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      padding: 0.9rem 1.8rem;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-bg);
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* TODAY'S METRICS - Simplified, Clear Hierarchy                */
+    /* ════════════════════════════════════════════════════════════ */
+    .section-container {
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-divider {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      margin-left: 1rem;
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* METRIC CARDS - Soft Hierarchy, Reduced Density               */
+    /* ════════════════════════════════════════════════════════════ */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .metric-card.accent {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .focus-metric {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-insight {
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .metric-insight.positive {
+      color: #16a34a;
+      font-weight: 500;
+    }
+
+    .metric-insight.caution {
+      color: #c2410c;
+      font-weight: 500;
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* PROGRESS BAR - Subtle Progress                               */
+    /* ════════════════════════════════════════════════════════════ */
+    .progress-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .progress-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .progress-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .progress-pct {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .progress-bar {
+      height: 6px;
+      border-radius: 3px;
+      background: #f1f5f9;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #06b6d4);
+      border-radius: 3px;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 8px rgba(20, 184, 166, 0.3);
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* EMOTIONAL CHECK-IN - Low Pressure UX                         */
+    /* ════════════════════════════════════════════════════════════ */
+    .emotional-checkin {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .checkin-prompt {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .checkin-options {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .checkin-btn {
+      padding: 0.7rem 1.2rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text);
+    }
+
+    .checkin-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
+    .checkin-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* HABIT STREAK - Celebration, Not Pressure                    */
+    /* ════════════════════════════════════════════════════════════ */
+    .habit-streak {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.1);
+      color: #b45309;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .habitat-streak-icon {
+      font-size: 0.9rem;
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* COACH PLAN - (Workout Log renamed)                           */
+    /* ════════════════════════════════════════════════════════════ */
+    .coach-plan-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .plan-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .plan-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .plan-item:hover {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+    }
+
+    .plan-checkbox {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .plan-item:hover .plan-checkbox {
+      border-color: var(--accent);
+    }
+
+    .plan-item.completed .plan-checkbox {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+    }
+
+    .plan-item.completed .plan-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .plan-info {
+      flex: 1;
+    }
+
+    .plan-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .plan-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .plan-time {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* WELLNESS ROUTINE PROGRESS                                    */
+    /* ════════════════════════════════════════════════════════════ */
+    .wellness-routine-progress {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .routine-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .routine-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .routine-item {
+      text-align: center;
+      padding: 1rem 0.8rem;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .routine-item:hover {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+    }
+
+    .routine-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .routine-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.05em;
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* RESPONSIVE                                                   */
+    /* ════════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .header {
+        padding: 1rem;
+      }
+
+      .container {
+        padding: 1rem;
+      }
+
+      .greeting-title {
+        font-size: 1.5rem;
+      }
+
+      .focus-title {
+        font-size: 1.3rem;
+      }
+
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .focus-action-group {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+
+      .checkin-options {
+        justify-content: space-between;
+      }
+
+      .checkin-btn {
+        flex: 1;
+        min-width: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- HEADER                                                        -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-brand">
+    <div class="brand-logo">V</div>
+    <div>
+      <div class="brand-name">Vēlos</div>
+      <div class="brand-sub">Your Wellness Companion</div>
+    </div>
+  </div>
+
+  <div class="header-status">
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      Live & Ready
+    </div>
+    <div class="av-wrap">AK</div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- MAIN CONTENT                                                  -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="container">
+
+  <!-- DAILY GREETING -->
+  <div class="daily-greeting">
+    <div class="greeting-text">Good Morning</div>
+    <h1 class="greeting-title">Welcome back, Arjun 🌅</h1>
+    <p class="greeting-sub">You're 14 days strong. Let's keep that momentum going with what feels right today.</p>
+  </div>
+
+  <!-- PRIMARY FOCUS - TODAY'S RECOMMENDATION -->
+  <div class="focus-card">
+    <div class="focus-content">
+      <div class="focus-label">Today's Focus</div>
+      <h2 class="focus-title">Start with Movement That Feels Good</h2>
+      <p class="focus-message">
+        You've got great energy today. Instead of pushing hard, we recommend a balanced approach: 
+        30 min of something you enjoy, followed by intentional recovery. This compounds your wins without burnout.
+      </p>
+      <div class="focus-action-group">
+        <button class="btn-primary">Let's Go 💪</button>
+        <button class="btn-secondary">Tell Me More</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TODAY'S METRICS -->
+  <div class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">📊 Today's Snapshot</h2>
+      <div class="section-divider"></div>
+      <span class="habit-streak">
+        <span class="habitat-streak-icon">🔥</span>
+        14-Day Streak
+      </span>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card accent">
+        <div class="metric-label">Steps Today</div>
+        <div class="focus-metric">8,500</div>
+        <div class="metric-insight positive">↑ 2% from yesterday</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Active Minutes</div>
+        <div class="focus-metric">64</div>
+        <div class="metric-insight">of 90 goal</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Energy Level</div>
+        <div class="focus-metric">8/10</div>
+        <div class="metric-insight">Perfect for a solid day</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COACH PLAN - Today's Activities -->
+  <div class="section-container">
+    <h2 class="section-title">🎯 Coach Plan</h2>
+
+    <div class="coach-plan-section">
+      <div class="plan-item completed">
+        <div class="plan-checkbox">✓</div>
+        <div class="plan-info">
+          <div class="plan-name">Morning Strength</div>
+          <div class="plan-meta">Coach Alex</div>
+        </div>
+        <div class="plan-time">45 min</div>
+      </div>
+
+      <div class="plan-item completed">
+        <div class="plan-checkbox">✓</div>
+        <div class="plan-info">
+          <div class="plan-name">Lunch Break Walk</div>
+          <div class="plan-meta">Solo</div>
+        </div>
+        <div class="plan-time">15 min</div>
+      </div>
+
+      <div class="plan-item">
+        <div class="plan-checkbox"></div>
+        <div class="plan-info">
+          <div class="plan-name">HIIT Class</div>
+          <div class="plan-meta">Coach Priya</div>
+        </div>
+        <div class="plan-time">30 min</div>
+      </div>
+
+      <div class="plan-item">
+        <div class="plan-checkbox"></div>
+        <div class="plan-info">
+          <div class="plan-name">Evening Reflection</div>
+          <div class="plan-meta">Self-Guided</div>
+        </div>
+        <div class="plan-time">5 min</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELLNESS ROUTINE PROGRESS -->
+  <div class="section-container">
+    <h2 class="section-title">🧘 Daily Wellness Routine</h2>
+
+    <div class="wellness-routine-progress">
+      <div class="routine-items">
+        <div class="routine-item">
+          <div class="routine-icon">💧</div>
+          <div class="routine-name">Hydration</div>
+        </div>
+        <div class="routine-item">
+          <div class="routine-icon">🌅</div>
+          <div class="routine-name">Morning Prep</div>
+        </div>
+        <div class="routine-item">
+          <div class="routine-icon">🥗</div>
+          <div class="routine-name">Nutrition</div>
+        </div>
+        <div class="routine-item">
+          <div class="routine-icon">😴</div>
+          <div class="routine-name">Sleep</div>
+        </div>
+        <div class="routine-item">
+          <div class="routine-icon">🧠</div>
+          <div class="routine-name">Mindfulness</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS TRACKING -->
+  <div class="section-container">
+    <h2 class="section-title">📈 Weekly Progress</h2>
+
+    <div class="progress-section">
+      <div class="progress-item">
+        <div class="progress-header">
+          <span class="progress-name">Movement Days</span>
+          <span class="progress-pct">6 of 7</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 85%;"></div>
+        </div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-header">
+          <span class="progress-name">Consistency</span>
+          <span class="progress-pct">92%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 92%;"></div>
+        </div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-header">
+          <span class="progress-name">Recovery</span>
+          <span class="progress-pct">7h 24m avg</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 78%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMOTIONAL CHECK-IN -->
+  <div class="section-container">
+    <h2 class="section-title">💭 How Are You Feeling?</h2>
+
+    <div class="emotional-checkin">
+      <p class="checkin-prompt">This moment matters — how's your energy?</p>
+      <div class="checkin-options">
+        <button class="checkin-btn">😔 Low</button>
+        <button class="checkin-btn">😐 Neutral</button>
+        <button class="checkin-btn selected">🙂 Good</button>
+        <button class="checkin-btn">🤩 Amazing</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Simple interactivity for demo
+  document.querySelectorAll('.plan-item').forEach(item => {
+    item.addEventListener('click', function() {
+      this.classList.toggle('completed');
+    });
+  });
+
+  document.querySelectorAll('.checkin-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.checkin-btn').forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+    });
+  });
+
+  // Simulate loading from API
+  async function loadCoachingData() {
+    try {
+      const res = await fetch('/api/wellness/coach-card');
+      const data = await res.json();
+      if (data.success) {
+        console.log('Coach Card Data:', data.data);
+        // Update focus card with API data
+      }
+    } catch (error) {
+      console.error('Error loading coaching data:', error);
+    }
+  }
+
+  // Load on page load
+  window.addEventListener('DOMContentLoaded', loadCoachingData);
+</script>
+
+</body>
+</html>

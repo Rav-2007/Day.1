@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vēlos — AI Wellness Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/coach-card.css">
+  <link rel="stylesheet" href="/css/checkin-flow.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+    }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* HEADER                                                       */
+    /* ════════════════════════════════════════════════════════════ */
+    .header {
+      background: #fff;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #14b8a6, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(20,184,166,0.3);
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding-left: 0.9rem;
+      border-left: 1px solid #e2e8f0;
+      margin-left: 0.3rem;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: #e2e8f0;
+      border-color: var(--accent);
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* MAIN CONTENT                                                 */
+    /* ════════════════════════════════════════════════════════════ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .page-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transition: all 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.13);
+      border-color: var(--accent);
+    }
+
+    .card-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Data Section */
+    .data-section {
+      background: var(--surface);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    pre {
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      border: 1px solid #e2e8f0;
+    }
+
+    .api-endpoint {
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      margin-bottom: 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #06b6d4);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(20,184,166,0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(20,184,166,0.35);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f1f5f9;
+      border-top: 4px solid var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .success {
+      background: #dcfce7;
+      color: #15803d;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border-left: 4px solid #15803d;
+    }
+
+    .error {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border-left: 4px solid #dc2626;
+    }
+
+    /* ════════════════════════════════════════════════════════════ */
+    /* RESPONSIVE                                                   */
+    /* ════════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .header {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .container {
+        padding: 1rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- HEADER                                                        -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-brand">
+    <div class="brand-logo">V</div>
+    <div>
+      <div class="brand-name">Vēlos</div>
+      <div class="brand-sub">AI Wellness Companion</div>
+    </div>
+  </div>
+  <div class="header-nav">
+    <button class="nav-btn active" onclick="switchPage('dashboard')">Dashboard</button>
+    <button class="nav-btn" onclick="switchPage('coach')">Coach Card</button>
+    <button class="nav-btn" onclick="switchPage('checkin')">Check-In</button>
+    <button class="nav-btn" onclick="switchPage('api')">API</button>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- MAIN CONTENT                                                  -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="container">
+
+  <!-- ══ DASHBOARD PAGE ══ -->
+  <div id="dashboard" class="page active">
+    <h1 class="page-title">📊 Dashboard</h1>
+    <p class="page-desc">Real-time fitness metrics and AI coaching insights</p>
+
+    <div class="grid" id="statsGrid">
+      <div class="card">
+        <div class="card-label">Steps Today</div>
+        <div class="card-value">-</div>
+        <div class="card-sub">Loading...</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Active Minutes</div>
+        <div class="card-value">-</div>
+        <div class="card-sub">Loading...</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Calories Burned</div>
+        <div class="card-value">-</div>
+        <div class="card-sub">Loading...</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Current Streak</div>
+        <div class="card-value">-</div>
+        <div class="card-sub">Loading...</div>
+      </div>
+    </div>
+
+    <div class="data-section">
+      <h2 class="section-title">📈 Today's Summary</h2>
+      <pre id="todayData">Loading data...</pre>
+    </div>
+
+    <div class="data-section">
+      <h2 class="section-title">🏋️ Your Workouts</h2>
+      <pre id="workoutData">Loading workouts...</pre>
+    </div>
+  </div>
+
+  <!-- ══ COACH CARD PAGE ══ -->
+  <div id="coach" class="page">
+    <h1 class="page-title">🤖 Coach Card</h1>
+    <p class="page-desc">AI-generated coaching prompt with next-best-action</p>
+
+    <div class="button-group">
+      <button class="btn btn-primary" onclick="loadCoachCard()">Load Coach Card</button>
+      <button class="btn btn-secondary" onclick="loadNextBestAction()">Load NBA (Full)</button>
+    </div>
+
+    <div id="coachStatus" style="display:none;" class="success">Coach card loaded ✓</div>
+
+    <div id="coach-card-container"></div>
+
+    <div class="data-section" id="coachData" style="display:none;">
+      <h2 class="section-title">📋 Raw Response</h2>
+      <pre id="coachDataPre"></pre>
+    </div>
+  </div>
+
+  <!-- ══ CHECK-IN PAGE ══ -->
+  <div id="checkin" class="page">
+    <h1 class="page-title">✨ Emotional Check-In</h1>
+    <p class="page-desc">Start your guided wellness flow</p>
+
+    <div class="button-group">
+      <button class="btn btn-primary" onclick="startCheckIn()">Start Check-In Flow</button>
+      <button class="btn btn-secondary" onclick="loadReflectionFlow()">Load Reflection Flow</button>
+    </div>
+
+    <div id="checkin-container"></div>
+
+    <div class="data-section" id="checkInData" style="display:none;">
+      <h2 class="section-title">📋 Flow Data</h2>
+      <pre id="checkInDataPre"></pre>
+    </div>
+  </div>
+
+  <!-- ══ API PAGE ══ -->
+  <div id="api" class="page">
+    <h1 class="page-title">🔌 API Reference</h1>
+    <p class="page-desc">Available wellness endpoints</p>
+
+    <div class="data-section">
+      <h2 class="section-title">Core Endpoints</h2>
+
+      <div class="api-endpoint">GET /api/user</div>
+      <p style="margin-bottom: 1rem; color: var(--muted);">Get user profile</p>
+
+      <div class="api-endpoint">GET /api/today</div>
+      <p style="margin-bottom: 1rem; color: var(--muted);">Get today's stats</p>
+
+      <div class="api-endpoint">GET /api/workouts</div>
+      <p style="margin-bottom: 2rem; color: var(--muted);">Get workout history</p>
+    </div>
+
+    <div class="data-section">
+      <h2 class="section-title">🤖 AI Wellness Endpoints</h2>
+
+      <div class="api-endpoint">GET /api/wellness/coach-card</div>
+      <p style="margin-bottom: 1rem; color: var(--muted);">Get coaching prompt + next action</p>
+
+      <div class="api-endpoint">GET /api/wellness/next-best-action</div>
+      <p style="margin-bottom: 1rem; color: var(--muted);">Get comprehensive recommendation</p>
+
+      <div class="api-endpoint">GET /api/wellness/context</div>
+      <p style="margin-bottom: 1rem; color: var(--muted);">Get behavioral analysis</p>
+
+      <div class="api-endpoint">POST /api/wellness/emotional-checkin</div>
+      <p style="margin-bottom: 1rem; color: var(--muted);">Submit emotional state</p>
+
+      <div class="api-endpoint">GET /api/wellness/checkin-flow/:stage</div>
+      <p style="margin-bottom: 1rem; color: var(--muted);">Get check-in stage prompt</p>
+
+      <div class="api-endpoint">GET /api/wellness/reflection-flow</div>
+      <p style="margin-bottom: 2rem; color: var(--muted);">Get reflection + routine stack</p>
+    </div>
+
+    <div class="button-group">
+      <button class="btn btn-primary" onclick="testAllEndpoints()">Test All Endpoints</button>
+    </div>
+
+    <div id="apiTesting"></div>
+  </div>
+
+</div>
+
+<!-- Include components -->
+<script src="/js/coach-card.js"></script>
+<script src="/js/checkin-flow.js"></script>
+
+<script>
+  // ════════════════════════════════════════════════════════════
+  // PAGE NAVIGATION
+  // ════════════════════════════════════════════════════════════
+  function switchPage(pageName) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+    // Show selected page
+    document.getElementById(pageName).classList.add('active');
+    event.target.classList.add('active');
+
+    // Load data if dashboard
+    if (pageName === 'dashboard') {
+      loadDashboard();
+    }
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // DASHBOARD
+  // ════════════════════════════════════════════════════════════
+  async function loadDashboard() {
+    try {
+      const [todayRes, statsRes, workoutsRes] = await Promise.all([
+        fetch('/api/today'),
+        fetch('/api/stats'),
+        fetch('/api/workouts')
+      ]);
+
+      const today = await todayRes.json();
+      const stats = await statsRes.json();
+      const workouts = await workoutsRes.json();
+
+      // Update grid
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="card">
+          <div class="card-label">Steps Today</div>
+          <div class="card-value">${today.data.steps}</div>
+          <div class="card-sub">of ${today.data.stepsGoal} goal</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Active Minutes</div>
+          <div class="card-value">${today.data.activeMinutes}</div>
+          <div class="card-sub">of ${today.data.activeMinutesGoal} goal</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Calories Burned</div>
+          <div class="card-value">${today.data.calories.burned}</div>
+          <div class="card-sub">of ${today.data.calories.burnedGoal} goal</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Streak</div>
+          <div class="card-value" style="color: #22c55e;">${stats.data.streak}</div>
+          <div class="card-sub">days active</div>
+        </div>
+      `;
+
+      // Update data sections
+      document.getElementById('todayData').textContent = JSON.stringify(today.data, null, 2);
+      document.getElementById('workoutData').textContent = JSON.stringify(workouts.data, null, 2);
+    } catch (error) {
+      console.error('Error loading dashboard:', error);
+    }
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // COACH CARD
+  // ════════════════════════════════════════════════════════════
+  async function loadCoachCard() {
+    try {
+      document.getElementById('coachStatus').style.display = 'block';
+      const res = await fetch('/api/wellness/coach-card');
+      const data = await res.json();
+
+      if (data.success) {
+        coachCardModule.render(data.data);
+        document.getElementById('coachData').style.display = 'block';
+        document.getElementById('coachDataPre').textContent = JSON.stringify(data.data, null, 2);
+      }
+    } catch (error) {
+      console.error('Error loading coach card:', error);
+    }
+  }
+
+  async function loadNextBestAction() {
+    try {
+      const res = await fetch('/api/wellness/next-best-action');
+      const data = await res.json();
+
+      if (data.success) {
+        coachCardModule.render(data.data.coachCard);
+        document.getElementById('coachData').style.display = 'block';
+        document.getElementById('coachDataPre').textContent = JSON.stringify(data.data, null, 2);
+      }
+    } catch (error) {
+      console.error('Error loading NBA:', error);
+    }
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // CHECK-IN FLOW
+  // ════════════════════════════════════════════════════════════
+  async function startCheckIn() {
+    await checkInFlow.initFlow();
+  }
+
+  async function loadReflectionFlow() {
+    try {
+      const res = await fetch('/api/wellness/reflection-flow');
+      const data = await res.json();
+
+      if (data.success) {
+        document.getElementById('checkInData').style.display = 'block';
+        document.getElementById('checkInDataPre').textContent = JSON.stringify(data.data, null, 2);
+      }
+    } catch (error) {
+      console.error('Error loading reflection:', error);
+    }
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // API TESTING
+  // ════════════════════════════════════════════════════════════
+  async function testAllEndpoints() {
+    const testing = document.getElementById('apiTesting');
+    testing.innerHTML = '<div class="loading"><div class="spinner"></div> Testing all endpoints...</div>';
+
+    const endpoints = [
+      { name: 'Coach Card', url: '/api/wellness/coach-card', method: 'GET' },
+      { name: 'Context', url: '/api/wellness/context', method: 'GET' },
+      { name: 'Next-Best-Action', url: '/api/wellness/next-best-action', method: 'GET' },
+      { name: 'Reflection Flow', url: '/api/wellness/reflection-flow', method: 'GET' },
+    ];
+
+    let html = '</br>';
+    for (const ep of endpoints) {
+      try {
+        const res = await fetch(ep.url);
+        const data = await res.json();
+        html += `<div class="success">✓ ${ep.name} - ${res.status} OK</div>`;
+      } catch (error) {
+        html += `<div class="error">✗ ${ep.name} - Error: ${error.message}</div>`;
+      }
+    }
+
+    testing.innerHTML = html;
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // INIT
+  // ════════════════════════════════════════════════════════════
+  window.addEventListener('DOMContentLoaded', loadDashboard);
+</script>
+
+</body>
+</html>

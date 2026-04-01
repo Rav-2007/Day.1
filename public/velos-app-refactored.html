@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vēlos — Your Daily Wellness Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- HEADER                                                        -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-brand">
+    <div class="brand-logo">V</div>
+    <div>
+      <div class="brand-name">Vēlos</div>
+      <div class="brand-sub">Wellness Companion</div>
+    </div>
+  </div>
+
+  <div class="header-status">
+    <div class="status-indicator">
+      <span class="status-dot"></span>
+      Ready for You
+    </div>
+    <div class="user-avatar" title="Profile" role="button" tabindex="0">AK</div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- MAIN CONTENT - page-today                                     -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="container" id="page-today">
+
+  <!-- SECTION 1: COACH GREETING -->
+  <div class="section coach-greeting">
+    <span class="greeting-emoji" id="greeting-emoji">☀️</span>
+    <p class="greeting-label" id="greeting-label">Good Morning</p>
+    <h1 class="greeting-title" id="greeting-name">Welcome back, Arjun</h1>
+    <p class="greeting-subtitle" id="greeting-subtitle">
+      Your wellness journey is unique — meet it where you are today 🌱
+    </p>
+  </div>
+
+  <!-- AI CONTEXT: Shows how AI is interpreting the user -->
+  <div class="section ai-context" id="ai-context">
+    <div class="ai-context-badge">✨ AI is learning your rhythm</div>
+    <p class="ai-context-message" id="ai-context-message">
+      Based on your patterns, I'm noticing you perform best in morning sessions. Today, let's honor that.
+    </p>
+  </div>
+
+  <!-- SECTION 2: ENERGY CHECK-IN -->
+  <div class="section energy-checkin" id="emotional-checkin" data-energy="neutral">
+    <div class="checkin-header">
+      <p class="checkin-prompt">How's your energy right now? <span class="checkin-hint">There's no wrong answer.</span></p>
+      <p class="checkin-note">I'll shape your day based on how you're feeling.</p>
+    </div>
+    <div class="checkin-options">
+      <button class="mood-btn" data-mood="low" aria-label="Low energy — perfect for rest or gentle movement" title="Rest or gentle movement is progress too">
+        <span class="mood-emoji">😔</span>
+        <span>Low</span>
+      </button>
+      <button class="mood-btn" data-mood="neutral" aria-label="Neutral energy — great for steady movement" title="Steady energy = good for balanced activity">
+        <span class="mood-emoji">😐</span>
+        <span>Neutral</span>
+      </button>
+      <button class="mood-btn" data-mood="good" aria-label="Good energy — ideal for focused work" title="You've got solid energy today">
+        <span class="mood-emoji">🙂</span>
+        <span>Good</span>
+      </button>
+      <button class="mood-btn" data-mood="amazing" aria-label="Amazing energy — channel it wisely" title="Amazing energy! Let's make it count">
+        <span class="mood-emoji">🤩</span>
+        <span>Amazing</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SECTION 3: PRIMARY COACHING GUIDANCE -->
+  <div class="section coaching-card focus-card" id="coaching-card-section">
+    <div class="coaching-content">
+      <div class="coaching-header">
+        <span class="coaching-label">Today's Guidance</span>
+        <span class="coaching-ai-badge">✨ AI Coach</span>
+      </div>
+      
+      <h2 class="coaching-title" id="coach-title">Begin with Movement That Feels Right</h2>
+      
+      <p class="coaching-message" id="coach-message">
+        Loading personalized guidance...
+      </p>
+      
+      <p class="coaching-flexibility" id="coaching-adaptive">
+        Remember: This is shaped by your energy, patterns, and what I've learned matters to you. You always know best. 💚
+      </p>
+      
+      <div class="coaching-tone-shift" id="coaching-tone-shift" style="display:none;">
+        <p id="tone-shift-message"></p>
+      </div>
+      
+      <div class="coaching-actions" id="coach-actions">
+        <button class="btn-primary" onclick="logAction('start')">
+          Let's Go 💪
+        </button>
+        <button class="btn-secondary" onclick="logAction('details')">
+          Tell Me More
+        </button>
+      </div>
+      
+      <div class="coaching-footer">
+        <p id="coach-context">Analyzing your patterns...</p>
+        <p id="ai-reasoning" class="ai-reasoning" style="display:none;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: TODAY'S METRICS (Supporting Context) -->
+  <div class="section" id="metrics-section">
+    <div class="section-header">
+      <h2 class="section-title">Today's Focus</h2>
+      <div class="section-divider"></div>
+      <span class="habit-streak" id="streak-badge">
+        <span>🔥</span>
+        <span id="streak-days">Loading...</span>
+      </span>
+    </div>
+
+    <div class="metrics-grid" id="metrics-grid">
+      <div class="metric-card accent focus-metric">
+        <div class="metric-label">Steps Today</div>
+        <div class="metric-value" id="metric-steps">8,500</div>
+        <div class="metric-insight positive" id="metric-steps-insight">↑ 2% from yesterday</div>
+      </div>
+
+      <div class="metric-card focus-metric">
+        <div class="metric-label">Active Time</div>
+        <div class="metric-value" id="metric-active">64</div>
+        <div class="metric-insight" id="metric-active-insight">of 90 min goal</div>
+      </div>
+
+      <div class="metric-card focus-metric">
+        <div class="metric-label">Energy Level</div>
+        <div class="metric-value" id="metric-energy">8/10</div>
+        <div class="metric-insight" id="metric-energy-insight">Perfect for a solid day</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: COACH PLAN (Today's Activities) -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">🎯 Coach Plan</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="coach-plan" id="coach-plan">
+      <div class="plan-items">
+        <div class="plan-item completed" data-plan-id="plan-001">
+          <button class="plan-checkbox" aria-label="Mark complete">✓</button>
+          <div class="plan-info">
+            <div class="plan-name">Morning Strength</div>
+            <div class="plan-meta">with Coach Alex • <span class="plan-note">or hold for something gentler</span></div>
+          </div>
+          <div class="plan-time">45 min</div>
+        </div>
+
+        <div class="plan-item completed" data-plan-id="plan-002">
+          <button class="plan-checkbox" aria-label="Mark complete">✓</button>
+          <div class="plan-info">
+            <div class="plan-name">Midday Walk</div>
+            <div class="plan-meta">Solo, in nature • <span class="plan-note">or any movement that calls to you</span></div>
+          </div>
+          <div class="plan-time">15 min</div>
+        </div>
+
+        <div class="plan-item" data-plan-id="plan-003">
+          <button class="plan-checkbox" aria-label="Mark complete"></button>
+          <div class="plan-info">
+            <div class="plan-name">HIIT Focus</div>
+            <div class="plan-meta">with Coach Priya • <span class="plan-note">reduce intensity if needed</span></div>
+          </div>
+          <div class="plan-time">30 min</div>
+        </div>
+
+        <div class="plan-item" data-plan-id="plan-004">
+          <button class="plan-checkbox" aria-label="Mark complete"></button>
+          <div class="plan-info">
+            <div class="plan-name">Evening Reflection</div>
+            <div class="plan-meta">Self-guided</div>
+          </div>
+          <div class="plan-time">5 min</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: WELLNESS ROUTINE PILLARS -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">🧘 Wellness Routine</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="wellness-routine">
+      <div class="routine-pillars">
+        <div class="pillar" data-pillar="hydration">
+          <div class="pillar-emoji">💧</div>
+          <div class="pillar-name">Hydration</div>
+          <div class="pillar-status">On Track</div>
+        </div>
+
+        <div class="pillar" data-pillar="nutrition">
+          <div class="pillar-emoji">🥗</div>
+          <div class="pillar-name">Nutrition</div>
+          <div class="pillar-status">Balanced</div>
+        </div>
+
+        <div class="pillar" data-pillar="movement">
+          <div class="pillar-emoji">🏃</div>
+          <div class="pillar-name">Movement</div>
+          <div class="pillar-status">Strong</div>
+        </div>
+
+        <div class="pillar" data-pillar="sleep">
+          <div class="pillar-emoji">😴</div>
+          <div class="pillar-name">Sleep</div>
+          <div class="pillar-status">8h 24m</div>
+        </div>
+
+        <div class="pillar" data-pillar="mindfulness">
+          <div class="pillar-emoji">🧠</div>
+          <div class="pillar-name">Mindfulness</div>
+          <div class="pillar-status">Practiced</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: HABIT CELEBRATION -->
+  <div class="section habit-celebration">
+    <div class="streak-icon">🌱</div>
+    <div class="streak-content">
+      <span class="streak-count">8 Days of Growth</span>
+      <p class="streak-message">
+        You've shown up 8 times — in big ways and small. That's how gardens grow.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 7B: CONTEXTUAL SUGGESTIONS (AI-driven next actions) -->
+  <div class="section" id="contextual-suggestions">
+    <div class="section-header">
+      <h2 class="section-title">💡 What Might Help Today</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="suggestions-container" id="suggestions-container">
+      <!-- AI will populate contextual suggestions based on state -->
+    </div>
+  </div>
+
+  <!-- SECTION 7C: REFLECTIVE INSIGHTS (AI observations) -->
+  <div class="section" id="reflective-insights">
+    <div class="reflection-card" id="reflection-card" style="display:none;">
+      <div class="reflection-emoji" id="reflection-emoji">🔍</div>
+      <div class="reflection-content">
+        <p class="reflection-label">I've noticed something...</p>
+        <p class="reflection-message" id="reflection-message"></p>
+        <button class="reflection-acknowledge" onclick="acknowledgeReflection()">I see that</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: WEEKLY PROGRESS -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">📈 Your Journey</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="progress-section">
+      <p class="progress-intro">Your week so far — celebrating what you've shown up for 🌱</p>
+      <div class="progress-item">
+        <div class="progress-header">
+          <span class="progress-name">Movement Days</span>
+          <span class="progress-value">6 of 7</span>
+          <span class="progress-note">One day to rest is part of the practice</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 85%; --progress-width: 85%;"></div>
+        </div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-header">
+          <span class="progress-name">Consistency</span>
+          <span class="progress-value">92%</span>
+          <span class="progress-note">Showing up for yourself, imperfectly</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 92%; --progress-width: 92%;"></div>
+        </div>
+      </div>
+
+      <div class="progress-item">
+        <div class="progress-header">
+          <span class="progress-name">Recovery Quality</span>
+          <span class="progress-value">Strong</span>
+          <span class="progress-note">Rest is part of progress, not a step back</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 78%; --progress-width: 78%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
